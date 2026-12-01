@@ -1,5 +1,3 @@
-<p align="center"><img src="cover.png" width="420" alt="Accounts section and top-bar badge showing the active account (example address)"></p>
-
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-accounts logo"></p>
 
 # herdr-claude-accounts
@@ -12,6 +10,12 @@ A Herdr.app sidebar mod to **switch between Claude accounts**. Each account is a
 - **sign out** and **remove** ask to confirm. Remove signs the profile out and forgets it; the folder stays on disk. The main profile can't be removed.
 
 The chevron in the header **minimizes** the section to just its title, and expands it back to its previous height. It resizes the mod's own layout block, so the block needs `"min": 42`.
+
+## How it works
+
+The highlighted row is the active account; click another row to switch, or use **+** to add one. The badge below the list is the optional [top-bar indicator](#active-account-in-the-top-bar-optional). The address in this example is fictitious.
+
+<p align="center"><img src="cover-accounts.png" width="420" alt="Accounts section and top-bar badge showing the active account (example address)"></p>
 
 ## The Claude mods
 
