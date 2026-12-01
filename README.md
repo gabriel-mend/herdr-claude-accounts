@@ -13,9 +13,11 @@ The chevron in the header **minimizes** the section to just its title, and expan
 
 ## How it works
 
-The highlighted row is the active account; click another row to switch, or use **+** to add one. The badge below the list is the optional [top-bar indicator](#active-account-in-the-top-bar-optional). The address in this example is fictitious.
+The highlighted row is the active account; click another row to switch, or use **+** to add one. Hover a row to see its actions. There is also an optional [top-bar indicator](#active-account-in-the-top-bar-optional).
 
-<p align="center"><img src="cover-accounts.png" width="420" alt="Accounts section and top-bar badge showing the active account (example address)"></p>
+<p align="center"><img src="banner-accounts.png" width="100%" alt="Claude Accounts: example account list with the active one highlighted and row actions"></p>
+
+<p align="center"><sub>Illustration with sample data.</sub></p>
 
 ## The Claude mods
 
