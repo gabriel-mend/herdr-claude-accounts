@@ -1,4 +1,4 @@
-<p align="center"><img src="cover.png" width="100%" alt="The Claude mods in the Herdr.app sidebar (chats, project names and account blurred)"></p>
+<p align="center"><img src="cover.png" width="420" alt="Accounts section and top-bar badge showing the active account (example address)"></p>
 
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-accounts logo"></p>
 
