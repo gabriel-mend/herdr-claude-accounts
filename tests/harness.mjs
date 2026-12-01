@@ -5,7 +5,7 @@ register("./loader.mjs", import.meta.url);
 export { fake, reset };
 
 export async function mount() {
-  const { default: Mod } = await import("../main.js");
+  const { default: Mod } = await import("../mods/claude-accounts/main.js");
   const view = new Mod();
   const spawned = [];
   const cx = {

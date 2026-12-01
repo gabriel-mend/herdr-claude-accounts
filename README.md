@@ -15,7 +15,7 @@ The chevron in the header **minimizes** the section to just its title, and expan
 
 The highlighted row is the active account; click another row to switch, or use **+** to add one. Hover a row to see its actions. There is also an optional [top-bar indicator](#active-account-in-the-top-bar-optional).
 
-<p align="center"><img src="banner-accounts.png" width="100%" alt="Claude Accounts: example account list with the active one highlighted and row actions"></p>
+<p align="center"><img src="preview.png" width="100%" alt="Claude Accounts: example account list with the active one highlighted and row actions"></p>
 
 <p align="center"><sub>Illustration with sample data.</sub></p>
 
@@ -37,14 +37,21 @@ Needs Herdr.app, Claude Code, `git` and `python3`. Paste into a terminal; runnin
 (
 set -e
 MODS="$HOME/.config/herdr-app/mods"
-mkdir -p "$MODS" "$HOME/.claude/hooks"
+SRC="$HOME/.local/share/herdr-claude-mods"
+mkdir -p "$MODS" "$SRC" "$HOME/.claude/hooks"
 for m in claude-context claude-plan-usage claude-accounts; do
-  if [ -d "$MODS/$m/.git" ]; then git -C "$MODS/$m" pull --ff-only
-  elif [ -e "$MODS/$m" ]; then echo "skipped $m: $MODS/$m exists and is not a git clone"
-  else git clone "https://github.com/gabriel-mend/herdr-$m" "$MODS/$m"
+  if [ -d "$SRC/$m/.git" ]; then git -C "$SRC/$m" pull --ff-only
+  else git clone "https://github.com/gabriel-mend/herdr-$m" "$SRC/$m"
+  fi
+  if [ -e "$MODS/$m" ] && [ ! -e "$MODS/$m/.from-repo" ]; then
+    echo "skipped $m: $MODS/$m already exists and was not installed by this script"
+  else
+    mkdir -p "$MODS/$m"
+    cp -R "$SRC/$m/mods/$m/." "$MODS/$m/"
+    touch "$MODS/$m/.from-repo"
   fi
 done
-cp "$MODS/claude-plan-usage/claude-hook/herdr-usage-statusline.py" "$HOME/.claude/hooks/"
+cp "$SRC/claude-plan-usage/mods/claude-plan-usage/herdr-usage-statusline.py" "$HOME/.claude/hooks/"
 python3 - <<'PY'
 import json, os
 p = os.path.expanduser("~/.claude/settings.json")
@@ -72,7 +79,9 @@ Switch to it with `herdr-app do layout.switch --name <your-layout>`. Changing to
 ## Install only this mod
 
 ```sh
-git clone https://github.com/gabriel-mend/herdr-claude-accounts ~/.config/herdr-app/mods/claude-accounts
+git clone https://github.com/gabriel-mend/herdr-claude-accounts
+mkdir -p ~/.config/herdr-app/mods
+cp -R herdr-claude-accounts/mods/claude-accounts ~/.config/herdr-app/mods/
 herdr-app check ~/.config/herdr-app/mods/claude-accounts
 ```
 
