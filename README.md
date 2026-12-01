@@ -1,3 +1,5 @@
+<p align="center"><img src="cover.png" width="100%" alt="The Claude mods in the Herdr.app sidebar (chats, project names and account blurred)"></p>
+
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-accounts logo"></p>
 
 # herdr-claude-accounts
